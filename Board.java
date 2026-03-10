@@ -3,7 +3,7 @@ import java.util.List;
 
 /**
  * The Board class represents the playing surface of a
- * card game. This is a test
+ * card game. 
  */
 public abstract class Board
 {
