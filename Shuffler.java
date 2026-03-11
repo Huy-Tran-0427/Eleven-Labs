@@ -5,7 +5,6 @@ import java.util.Arrays;
  */
 public class Shuffler
 {
-    private static final int SHUFFLE_COUNT = 1;
     private static final int VALUE_COUNT = 8;
 
     /**
@@ -72,6 +71,10 @@ public class Shuffler
 
         selectionShuffle(values);
         System.out.println("Selection shuffle: " + Arrays.toString(values));
+    }
+
+    public static int getVALUE_COUNT() {
+        return VALUE_COUNT;
     }
 }
 

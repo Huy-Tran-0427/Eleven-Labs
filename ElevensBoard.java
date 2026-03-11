@@ -51,18 +51,12 @@ public class ElevensBoard extends Board
     @Override
     public boolean isLegal(List<Integer> selectedCards)
     {
-        if (selectedCards.size() == 2)
+        return switch (selectedCards.size())
         {
-            return containsPairSum11(selectedCards);
-        }
-        else if (selectedCards.size() == 3)
-        {
-            return containsJQK(selectedCards);
-        }
-        else
-        {
-            return false;
-        }
+            case 2 -> containsPairSum11(selectedCards);
+            case 3 -> containsJQK(selectedCards);
+            default -> false;
+        };
     }
 
     /**
@@ -126,18 +120,13 @@ public class ElevensBoard extends Board
         {
             Card c = cardAt(selectedCards.get(k));
             String rank = c.rank();
-
-            if (rank.equals("jack"))
+    
+            switch (rank)
             {
-                foundJack = true;
-            }
-            else if (rank.equals("queen"))
-            {
-                foundQueen = true;
-            }
-            else if (rank.equals("king"))
-            {
-                foundKing = true;
+                case "jack" -> foundJack = true;
+                case "queen" -> foundQueen = true;
+                case "king" -> foundKing = true;
+                default -> { }
             }
         }
 
